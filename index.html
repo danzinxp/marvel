@@ -2,113 +2,20 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Efeito Capitã Marvel</title>
-    <style>
-        body {
-            /* Fundo escuro para destacar o degradê */
-            background-color: #0b0d17;
-            /* Centraliza tudo na tela */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow: hidden; /* Evita barras de rolagem */
-        }
-
-        .card-container {
-            position: relative;
-            width: 320px;
-            height: 450px;
-            cursor: pointer;
-            display: flex;
-            align-items: flex-end; /* Mantém a imagem base alinhada */
-            justify-content: center;
-        }
-
-        /* O Retângulo com degradê */
-        .card-bg {
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-            height: 70%; /* Começa mais baixo */
-            /* Degradê com as cores: Azul, Vermelho e Dourado */
-            background: linear-gradient(135deg, #002654 0%, #ed1c24 50%, #fdb813 100%);
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 25px;
-            box-sizing: border-box;
-            transition: 0.6s ease-out; /* Transição mais suave */
-            overflow: hidden; /* Esconde o texto inicialmente */
-        }
-
-        /* Texto que aparece no Hover */
-        .info-text {
-            color: white;
-            opacity: 0; /* Invisível no começo */
-            transform: translateY(30px); /* Começa mais baixo */
-            transition: 0.5s 0.2s ease; /* Pequeno atraso para aparecer depois do pulo */
-            text-align: center;
-        }
-
-        .info-text h2 {
-            margin-top: 0;
-            font-size: 1.8rem;
-            margin-bottom: 5px;
-        }
-
-        .info-text p {
-            margin: 0;
-            font-size: 1rem;
-            opacity: 0.8;
-        }
-
-        /* A Imagem */
-        .character-img {
-            position: absolute;
-            width: 120%; /* Um pouco maior que o card */
-            bottom: -5%; /* Começa um pouco abaixo */
-            transition: 0.6s ease-out; /* Transição mais suave */
-            z-index: 1; /* Garante que está na frente */
-            pointer-events: none; /* Mouse ignora a foto e toca no fundo */
-            filter: drop-shadow(0 15px 20px rgba(0,0,0,0.7));
-        }
-
-        /* --- EFEITO AO PASSAR O MOUSE (HOVER) --- */
-
-        /* 1. Imagem salta e cresce */
-        .card-container:hover .character-img {
-            transform: translateY(-80px) scale(1.1); /* Salto maior */
-        }
-
-        /* 2. O card de degradê cresce para cima */
-        .card-container:hover .card-bg {
-            height: 85%;
-            box-shadow: 0 10px 50px rgba(253, 184, 19, 0.5); /* Brilho dourado */
-        }
-
-        /* 3. Texto aparece */
-        .card-container:hover .info-text {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Efeito Pop-out com Corte na Base</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="card-container">
-        <div class="card-bg">
-            <div class="info-text">
-                <h2>CAPITÃ MARVEL</h2>
-                <p>Ela é super forte!</p>
-            </div>
-        </div>
+    <div class="card">
+        <img src="1.png" alt="Personagem/Produto" class="card-img">
         
-        <img src="1.png" alt="Capitã Marvel" class="character-img">
+        <div class="card-info">
+            <h2>Premium Style</h2>
+            <p>O topo sai do card, mas a base permanece cortada pelo limite do retângulo.</p>
+            <button>Detalhes</button>
+        </div>
     </div>
 
 </body>
